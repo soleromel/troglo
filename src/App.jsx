@@ -1,4 +1,3 @@
-import React from 'react';
 import { Phone, Mail, Bed, Flame, Check, ChevronDown } from 'lucide-react';
 
 function App() {
