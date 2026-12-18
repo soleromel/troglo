@@ -1,4 +1,4 @@
-import { Mail, Phone } from 'lucide-react'
+import { CalendarDays, Mail, Phone } from 'lucide-react'
 import { gite } from '../data/gite.js'
 
 function Booking() {
@@ -20,6 +20,13 @@ function Booking() {
         </a>
       </div>
       <p className="mt-4 text-sm text-gray-500 font-medium">* Privilégiez un contact par SMS</p>
+      <p className="mt-6 text-gray-700">
+        Les horaires d'arrivée et de départ sont à convenir par téléphone.
+      </p>
+      <a href={gite.availabilityUrl} className="mt-4 inline-flex items-center font-semibold text-[#4a5d4e] underline underline-offset-4">
+        <CalendarDays className="mr-2 h-5 w-5 shrink-0" />
+        Voir les disponibilités sur Gîtes de France
+      </a>
     </section>
   )
 }
