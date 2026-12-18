@@ -1,6 +1,7 @@
 import Access from './components/Access.jsx'
 import Booking from './components/Booking.jsx'
 import Essentials from './components/Essentials.jsx'
+import Faq from './components/Faq.jsx'
 import Hero from './components/Hero.jsx'
 import Presentation from './components/Presentation.jsx'
 import Pricing from './components/Pricing.jsx'
@@ -16,6 +17,7 @@ function App() {
         <Sleeping />
         <Pricing />
         <Access />
+        <Faq />
         <Booking />
       </main>
     </>
