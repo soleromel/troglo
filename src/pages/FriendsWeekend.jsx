@@ -2,6 +2,7 @@ import FriendsBeds from '../components/friends-weekend/FriendsBeds.jsx'
 import FriendsBudget from '../components/friends-weekend/FriendsBudget.jsx'
 import FriendsContact from '../components/friends-weekend/FriendsContact.jsx'
 import FriendsIntro from '../components/friends-weekend/FriendsIntro.jsx'
+import FriendsLiving from '../components/friends-weekend/FriendsLiving.jsx'
 
 function FriendsWeekend() {
   return (
@@ -9,6 +10,7 @@ function FriendsWeekend() {
       <FriendsIntro />
       <FriendsBeds />
       <FriendsBudget />
+      <FriendsLiving />
       <FriendsContact />
     </main>
   )
