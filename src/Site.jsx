@@ -10,14 +10,17 @@ function Site({ page }) {
   const isHome = page.path === '/'
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] font-sans text-gray-800">
+    <div className="flex min-h-screen flex-col bg-[#faf8f5] font-sans text-gray-800">
       <Header
         layout={isHome ? 'overlay' : 'solid'}
         nameAs={isHome ? 'h1' : 'p'}
         links={links}
         currentPath={page.path}
       />
-      <page.Component />
+      {/* Grows so that the footer stays at the bottom of short pages. */}
+      <div className="grow">
+        <page.Component />
+      </div>
       <Footer />
     </div>
   )
