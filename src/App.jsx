@@ -1,15 +1,12 @@
 import { Phone, Mail, Bed, Flame, Check, ChevronDown } from 'lucide-react';
+import HeroBackground from './components/HeroBackground.jsx';
 
 function App() {
   return (
     <>
       {/* HERO SECTION avec Morphing */}
       <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
-        <div className="hero-crossfade absolute inset-0">
-          <div className="bg-image img-1" style={{backgroundImage: `url('${import.meta.env.BASE_URL}troglo_upscale.webp')`}}></div>
-          <div className="bg-image img-2" style={{backgroundImage: `url('${import.meta.env.BASE_URL}magnific_lighttransfer_3009188033.webp')`}}></div>
-          <div className="bg-image img-3" style={{backgroundImage: `url('${import.meta.env.BASE_URL}IMG_0203.webp')`}}></div>
-        </div>
+        <HeroBackground />
         
         <div className="absolute inset-0 bg-black/20 z-10"></div>
 
