@@ -25,7 +25,7 @@ function Essentials() {
       <h2 className="text-3xl md:text-4xl font-bold text-[#4a5d4e] mb-6 text-center md:text-left">
         L'essentiel
       </h2>
-      <dl className="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 grid grid-cols-2 md:grid-cols-5 gap-6">
+      <dl className="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
         {FACTS.map(({ label, value, detail, href }) => (
           <div key={label}>
             <dt className="text-sm text-gray-600">{label}</dt>
