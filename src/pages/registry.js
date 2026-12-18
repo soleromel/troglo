@@ -27,7 +27,7 @@ export const pages = [
     label: 'Week-end entre amis',
     title: `Week-end entre amis près de Saumur – ${name}`,
     description:
-      `Grand gîte insolite pour un week-end entre amis près de Saumur : lits pour ${capacity} personnes, grande table, cheminée, terrasse sur la Loire et règles pour les fêtes.`,
+      `Grand gîte insolite pour un week-end entre amis près de Saumur : ${capacity} couchages dont un lit enfant, grande table, cheminée, terrasse sur la Loire et règles pour les fêtes.`,
     lastmod: '2026-12-18',
     indexable: true,
   },
