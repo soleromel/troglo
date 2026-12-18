@@ -1,5 +1,6 @@
 import App from '../App.jsx'
 import { gite } from '../data/gite.js'
+import FriendsWeekend from './FriendsWeekend.jsx'
 import NotFound from './NotFound.jsx'
 
 const { name, address, capacity } = gite
@@ -17,6 +18,16 @@ export const pages = [
     shareTitle: `${name} – Gîte troglodyte à ${address.city}, Anjou`,
     shareDescription:
       `Gîte troglodyte creusé dans le tuffeau à ${address.city} (Anjou). Ancienne demeure de moines du 11ème siècle, terrasse vue sur la Loire, jusqu'à ${capacity} personnes.`,
+    lastmod: '2026-12-18',
+    indexable: true,
+  },
+  {
+    path: '/week-end-entre-amis/',
+    Component: FriendsWeekend,
+    label: 'Week-end entre amis',
+    title: `Week-end entre amis près de Saumur – ${name}`,
+    description:
+      `Grand gîte insolite pour un week-end entre amis près de Saumur : ${capacity} couchages dont un lit enfant, grande table, cheminée, terrasse sur la Loire et règles pour les fêtes.`,
     lastmod: '2026-12-18',
     indexable: true,
   },
