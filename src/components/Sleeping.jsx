@@ -1,7 +1,7 @@
 import { gite } from '../data/gite.js'
 
 const describeBed = ({ count, type, width, length }) =>
-  `${count} × ${type}, ${width} × ${length} cm`
+  `${count} × ${type}${width && length ? `, ${width} × ${length} cm` : ''}`
 
 function Sleeping() {
   return (
