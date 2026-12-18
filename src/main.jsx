@@ -1,10 +1,19 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.jsx'
+import { findPage } from './pages/registry.js'
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const page = findPage(window.location.pathname)
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <page.Component />
+  </StrictMode>
 )
+
+// The dev server serves index.html without prerendered content.
+if (root.hasChildNodes()) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}
