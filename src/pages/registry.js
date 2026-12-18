@@ -4,6 +4,8 @@ export const pages = [
   {
     path: '/',
     Component: App,
+    // Menu text; defaults to title.
+    label: 'Accueil',
     title: 'La Troglo à plumes – Gîte troglodyte à Parnay, Anjou Val de Loire',
     description:
       "Gîte troglodyte creusé dans le tuffeau à Parnay (Anjou). Ancienne demeure de moines du 11ème siècle, terrasse vue sur la Loire, jusqu'à 14 personnes. Labellisé Gîtes de France.",
