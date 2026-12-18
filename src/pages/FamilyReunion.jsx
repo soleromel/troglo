@@ -1,3 +1,4 @@
+import FamilyBaby from '../components/family-reunion/FamilyBaby.jsx'
 import FamilyBeds from '../components/family-reunion/FamilyBeds.jsx'
 import FamilyConstraints from '../components/family-reunion/FamilyConstraints.jsx'
 import FamilyContact from '../components/family-reunion/FamilyContact.jsx'
@@ -9,6 +10,7 @@ function FamilyReunion() {
       <FamilyIntro />
       <FamilyBeds />
       <FamilyConstraints />
+      <FamilyBaby />
       <FamilyContact />
     </main>
   )
