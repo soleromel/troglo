@@ -6,7 +6,7 @@ const LAYOUTS = {
 }
 
 // "overlay" sits on top of a full-screen hero image; "solid" precedes plain content.
-function Header({ layout, nameAs: Name, links, currentPath }) {
+function Header({ layout, links, currentPath }) {
   return (
     <header className={`${LAYOUTS[layout]} flex flex-wrap items-center gap-y-4 p-6 text-white`}>
       <div className="flex items-center">
@@ -15,9 +15,9 @@ function Header({ layout, nameAs: Name, links, currentPath }) {
           alt={`Logo ${gite.name}`}
           className="h-14 w-14 mr-4 filter invert"
         />
-        <Name className="text-3xl font-bold font-serif tracking-wider drop-shadow-md">
+        <p className="text-3xl font-bold font-serif tracking-wider drop-shadow-md">
           {gite.name}
-        </Name>
+        </p>
       </div>
       {links.length > 1 && (
         <nav aria-label="Navigation principale" className="md:ml-auto">

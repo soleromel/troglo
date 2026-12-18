@@ -50,6 +50,14 @@ for (const page of allPages) {
     errors.push(`${file}: expected 1 <h1>, found ${h1Count}`)
   }
 
+  const headings = capture(html, /<h([1-6])[\s>]/g).map(Number)
+  headings.forEach((level, index) => {
+    const previous = headings[index - 1] ?? 0
+    if (level > previous + 1) {
+      errors.push(`${file}: <h${level}> follows ${previous ? `<h${previous}>` : 'no heading'}`)
+    }
+  })
+
   checkUnique('title', capture(html, /<title>([^<]*)<\/title>/g), file)
   checkUnique('description', capture(html, /<meta name="description" content="([^"]*)"/g), file)
 

@@ -7,13 +7,10 @@ const links = pages
   .map(({ path, title, label = title }) => ({ path, label }))
 
 function Site({ page }) {
-  const isHome = page.path === '/'
-
   return (
     <div className="flex min-h-screen flex-col bg-[#faf8f5] font-sans text-gray-800">
       <Header
-        layout={isHome ? 'overlay' : 'solid'}
-        nameAs={isHome ? 'h1' : 'p'}
+        layout={page.path === '/' ? 'overlay' : 'solid'}
         links={links}
         currentPath={page.path}
       />
