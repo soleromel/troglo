@@ -4,6 +4,7 @@ import FamilyConstraints from '../components/family-reunion/FamilyConstraints.js
 import FamilyContact from '../components/family-reunion/FamilyContact.jsx'
 import FamilyIntro from '../components/family-reunion/FamilyIntro.jsx'
 import FamilyMeals from '../components/family-reunion/FamilyMeals.jsx'
+import FamilyOutings from '../components/family-reunion/FamilyOutings.jsx'
 
 function FamilyReunion() {
   return (
@@ -13,6 +14,7 @@ function FamilyReunion() {
       <FamilyConstraints />
       <FamilyBaby />
       <FamilyMeals />
+      <FamilyOutings />
       <FamilyContact />
     </main>
   )
