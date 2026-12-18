@@ -7,14 +7,16 @@ const LAYOUTS = {
 function Header({ layout, nameAs: Name, links, currentPath }) {
   return (
     <header className={`${LAYOUTS[layout]} flex flex-wrap items-center gap-y-4 p-6 text-white`}>
-      <img
-        src={`${import.meta.env.BASE_URL}troglo-plume-logo.svg`}
-        alt="Logo La Troglo à plumes"
-        className="h-14 w-14 mr-4 filter invert"
-      />
-      <Name className="text-3xl font-bold font-serif tracking-wider drop-shadow-md">
-        La Troglo à plumes
-      </Name>
+      <div className="flex items-center">
+        <img
+          src={`${import.meta.env.BASE_URL}troglo-plume-logo.svg`}
+          alt="Logo La Troglo à plumes"
+          className="h-14 w-14 mr-4 filter invert"
+        />
+        <Name className="text-3xl font-bold font-serif tracking-wider drop-shadow-md">
+          La Troglo à plumes
+        </Name>
+      </div>
       {links.length > 1 && (
         <nav aria-label="Navigation principale" className="md:ml-auto">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
