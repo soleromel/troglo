@@ -2,6 +2,7 @@ import Booking from './components/Booking.jsx'
 import Essentials from './components/Essentials.jsx'
 import Hero from './components/Hero.jsx'
 import Presentation from './components/Presentation.jsx'
+import Sleeping from './components/Sleeping.jsx'
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
       <main className="max-w-5xl mx-auto px-6 py-16">
         <Essentials />
         <Presentation />
+        <Sleeping />
         <Booking />
       </main>
     </>
