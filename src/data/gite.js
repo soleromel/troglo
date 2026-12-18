@@ -90,7 +90,14 @@ export const gite = {
   },
 
   access: { outdoorSteps: 40, stepsAreApproximate: true, reducedMobility: false },
-  parking: { description: 'Stationnement libre au bord de la route', spaces: null },
+  parking: {
+    reservedSpaces: 2,
+    reservedLocation: 'Le long du chemin et des vignes',
+    others: [
+      { name: 'Stationnement libre au bord de la route', meters: null },
+      { name: "Parking public de l'église", meters: 70 },
+    ],
+  },
 
   // Temperatures are in °C.
   indoorClimate: { winter: 19, summerMax: 23, dehumidifier: true },
