@@ -2,7 +2,7 @@
 // null means "not provided": never display or guess such a value.
 export const gite = {
   name: 'La Troglo à plumes',
-  capacity: 13,
+  capacity: 14,
   minGuests: 6,
   surface: 290, // m²
   levels: 2,
@@ -32,10 +32,11 @@ export const gite = {
       name: "Chambre Jardin d'Eden",
       isBedroom: true,
       location: 'Un niveau sous le séjour',
-      sleeps: 3,
+      sleeps: 4,
       beds: [
         { count: 1, type: 'lit double', width: 200, length: 200 },
         { count: 1, type: 'lit simple', width: 90, length: 200 },
+        { count: 1, type: 'lit enfant simple', width: null, length: null },
       ],
       note: null,
     },
