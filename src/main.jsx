@@ -1,13 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
+import Site from './Site.jsx'
 import { findPage } from './pages/registry.js'
 
 const root = document.getElementById('root')
 const page = findPage(window.location.pathname)
 const app = (
   <StrictMode>
-    <page.Component />
+    <Site page={page} />
   </StrictMode>
 )
 

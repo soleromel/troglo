@@ -1,12 +1,39 @@
 import { readFile } from 'node:fs/promises'
-import { pages } from '../dist-ssr/entry-server.js'
+import { notFoundPage, pages } from '../dist-ssr/entry-server.js'
+import { SITE_URL, outputFile } from './site.mjs'
 
 const dist = new URL('../dist/', import.meta.url)
 const errors = []
+const seen = { title: new Map(), description: new Map() }
 
-for (const { path } of pages) {
-  const file = `dist${path}index.html`
-  const html = await readFile(new URL(`.${path}index.html`, dist), 'utf8')
+const capture = (html, pattern) => [...html.matchAll(pattern)].map((match) => match[1])
+
+const checkUnique = (name, values, file) => {
+  if (values.length !== 1 || values[0].trim() === '') {
+    errors.push(`${file}: expected 1 non-empty ${name}, found ${values.length}`)
+    return
+  }
+  const [value] = values
+  if (seen[name].has(value)) {
+    errors.push(`${file}: same ${name} as ${seen[name].get(value)}`)
+  } else {
+    seen[name].set(value, file)
+  }
+}
+
+for (const { path, lastmod } of pages) {
+  if (!/^\/([a-z0-9-]+\/)*$/.test(path)) {
+    errors.push(`${path}: path must be lowercase, start and end with "/"`)
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) {
+    errors.push(`${path}: lastmod must be YYYY-MM-DD, found ${lastmod}`)
+  }
+}
+
+const allPages = [...pages, notFoundPage]
+for (const page of allPages) {
+  const file = `dist/${outputFile(page)}`
+  const html = await readFile(new URL(outputFile(page), dist), 'utf8')
 
   if (!/<div id="root">(?!\s*<\/div>)/.test(html)) {
     errors.push(`${file}: #root is missing or empty`)
@@ -16,10 +43,24 @@ for (const { path } of pages) {
   if (h1Count !== 1) {
     errors.push(`${file}: expected 1 <h1>, found ${h1Count}`)
   }
+
+  checkUnique('title', capture(html, /<title>([^<]*)<\/title>/g), file)
+  checkUnique('description', capture(html, /<meta name="description" content="([^"]*)"/g), file)
+
+  const canonicals = capture(html, /<link rel="canonical" href="([^"]*)"/g)
+  const expected = page.path ? [`${SITE_URL}${page.path}`] : []
+  if (canonicals.join() !== expected.join()) {
+    errors.push(`${file}: expected canonical [${expected}], found [${canonicals}]`)
+  }
+
+  const isNoindex = /<meta name="robots" content="noindex"/.test(html)
+  if (isNoindex === page.indexable) {
+    errors.push(`${file}: noindex must be set only on non-indexable pages`)
+  }
 }
 
 if (errors.length > 0) {
   console.error(errors.join('\n'))
   process.exit(1)
 }
-console.log(`checked ${pages.length} page(s)`)
+console.log(`checked ${allPages.length} page(s)`)
