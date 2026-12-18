@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { pages, render } from '../dist-ssr/entry-server.js'
 import { renderPageHead } from './page-head.mjs'
+import { renderSitemap } from './sitemap.mjs'
 
 const HEAD_MARKER = '<!--page-head-->'
 const ROOT_MARKER = '<div id="root"></div>'
@@ -24,3 +25,6 @@ for (const page of pages) {
   await writeFile(new URL('index.html', directory), html)
   console.log(`prerendered dist${page.path}index.html`)
 }
+
+await writeFile(new URL('sitemap.xml', dist), renderSitemap(pages))
+console.log('generated dist/sitemap.xml')

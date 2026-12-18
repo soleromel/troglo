@@ -21,10 +21,13 @@ const checkUnique = (name, values, file) => {
   }
 }
 
-for (const { path } of pages) {
+for (const { path, lastmod } of pages) {
   if (!/^\/([a-z0-9-]+\/)*$/.test(path)) {
     errors.push(`${path}: path must be lowercase, start and end with "/"`)
     continue
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) {
+    errors.push(`${path}: lastmod must be YYYY-MM-DD, found ${lastmod}`)
   }
 
   const file = `dist${path}index.html`
