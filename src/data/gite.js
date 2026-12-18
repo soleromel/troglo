@@ -87,13 +87,13 @@ export const gite = {
   petsAllowed: false,
   parties: {
     allowed: ['EVJF', 'EVG', 'anniversaires'],
-    conditions: 'Respecter la tranquillité des voisins et ne pas dépasser la capacité du gîte',
+    conditions: 'respecter la tranquillité des voisins et ne pas dépasser la capacité du gîte',
   },
 
   access: { outdoorSteps: 40, stepsAreApproximate: true, reducedMobility: false },
   parking: {
     reservedSpaces: 2,
-    reservedLocation: 'Le long du chemin et des vignes',
+    reservedLocation: 'le long du chemin et des vignes',
     others: [
       { name: 'Stationnement libre au bord de la route', meters: null },
       { name: "Parking public de l'église", meters: 70 },

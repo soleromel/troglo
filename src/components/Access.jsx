@@ -32,7 +32,7 @@ function Access() {
           </a>
           <ul className="space-y-4">
             <li>
-              {`${parking.reservedSpaces} places réservées aux locataires. ${parking.reservedLocation}.`}
+              {`${parking.reservedSpaces} places réservées aux locataires, ${parking.reservedLocation}`}
             </li>
             {parking.others.map(({ name, meters }) => (
               <li key={name}>{meters === null ? name : `${name}, à ${formatDistance(meters)}`}</li>

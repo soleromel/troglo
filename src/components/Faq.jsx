@@ -26,7 +26,7 @@ const QUESTIONS = [
   },
   {
     question: 'Peut-on y organiser une fête ?',
-    answer: `Oui, pour ces occasions : ${parties.allowed.join(', ')}. ${parties.conditions}, soit ${capacity} personnes.`,
+    answer: `Oui, pour ces occasions : ${parties.allowed.join(', ')}. Il faut ${parties.conditions}, soit ${capacity} personnes.`,
   },
   {
     question: 'Les draps et le ménage sont-ils inclus ?',
