@@ -8,7 +8,7 @@ function FriendsIntro() {
         Un grand gîte insolite pour un week-end entre amis près de Saumur
       </h1>
       <p className="text-lg text-gray-700 leading-relaxed mb-8">
-        {`Dormir sous la roche, dîner tous ensemble et voir la Loire depuis la terrasse : ${gite.name} reçoit les groupes de ${gite.minGuests} à ${gite.capacity} personnes à ${gite.address.city}, à ${distanceTo('Saumur')} de Saumur. Voici de quoi organiser votre séjour à plusieurs, des lits au budget.`}
+        {`Dormir sous la roche, se retrouver devant la cheminée et voir la Loire depuis la terrasse : ${gite.name} reçoit les groupes de ${gite.minGuests} à ${gite.capacity} personnes à ${gite.address.city}, à ${distanceTo('Saumur')} de Saumur. Voici de quoi organiser votre séjour à plusieurs, des lits au budget.`}
       </p>
       <div className="flex flex-wrap items-center gap-6">
         <a
