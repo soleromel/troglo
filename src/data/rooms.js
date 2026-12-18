@@ -14,7 +14,11 @@ const countBeds = (rooms, matches) =>
     .filter(matches)
     .reduce((total, bed) => total + bed.count, 0)
 
+// Recognised by type: its width is unknown, and null < 140 is true in JavaScript.
+const isChildBed = (bed) => bed.type.includes('enfant')
+
+export const countChildBeds = (rooms) => countBeds(rooms, isChildBed)
 export const countDoubleBeds = (rooms) =>
-  countBeds(rooms, (bed) => bed.width >= DOUBLE_BED_MIN_WIDTH)
+  countBeds(rooms, (bed) => !isChildBed(bed) && bed.width >= DOUBLE_BED_MIN_WIDTH)
 export const countSingleBeds = (rooms) =>
-  countBeds(rooms, (bed) => bed.width < DOUBLE_BED_MIN_WIDTH)
+  countBeds(rooms, (bed) => !isChildBed(bed) && bed.width < DOUBLE_BED_MIN_WIDTH)
