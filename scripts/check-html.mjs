@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { notFoundPage, pages } from '../dist-ssr/entry-server.js'
+import { gite } from '../src/data/gite.js'
 import { SITE_URL, outputFile } from './site.mjs'
 
 const dist = new URL('../dist/', import.meta.url)
@@ -19,6 +20,11 @@ const checkUnique = (name, values, file) => {
   } else {
     seen[name].set(value, file)
   }
+}
+
+const beds = gite.rooms.reduce((total, room) => total + room.sleeps, 0)
+if (beds !== gite.capacity) {
+  errors.push(`src/data/gite.js: rooms sleep ${beds}, but capacity is ${gite.capacity}`)
 }
 
 for (const { path, lastmod } of pages) {
@@ -51,6 +57,19 @@ for (const page of allPages) {
   const expected = page.path ? [`${SITE_URL}${page.path}`] : []
   if (canonicals.join() !== expected.join()) {
     errors.push(`${file}: expected canonical [${expected}], found [${canonicals}]`)
+  }
+
+  const jsonLd = capture(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
+  const expectedJsonLd = page.path === '/' ? 1 : 0
+  if (jsonLd.length !== expectedJsonLd) {
+    errors.push(`${file}: expected ${expectedJsonLd} JSON-LD block(s), found ${jsonLd.length}`)
+  }
+  for (const block of jsonLd) {
+    try {
+      JSON.parse(block)
+    } catch (error) {
+      errors.push(`${file}: invalid JSON-LD, ${error.message}`)
+    }
   }
 
   const isNoindex = /<meta name="robots" content="noindex"/.test(html)

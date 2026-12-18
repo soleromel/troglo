@@ -1,5 +1,12 @@
 import { Phone, Mail, Bed, Flame, Check, ChevronDown } from 'lucide-react';
 import HeroBackground from './components/HeroBackground.jsx';
+import { gite } from './data/gite.js';
+
+const sumSleeps = (rooms) => rooms.reduce((total, room) => total + room.sleeps, 0);
+
+const bedrooms = gite.rooms.filter((room) => room.isBedroom);
+const livingRooms = gite.rooms.filter((room) => !room.isBedroom);
+const badges = [...gite.labels, ...gite.affiliations];
 
 function App() {
   return (
@@ -29,15 +36,14 @@ function App() {
             Un Habitat Écologique et Empreint d'Histoire
           </h3>
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
-            Véritable troglo creusé dans le tuffeau sur 2 niveaux, la <strong>Troglo à plumes</strong> vous accueille en famille ou entre amis. 
-            Ancien lieu de résidence des moines datant du 11ème siècle, niché sous les vignes dans un cadre protégé à Parnay, avec une magnifique terrasse vue sur la Loire,
+            Véritable troglo creusé dans le tuffeau sur {gite.levels} niveaux, la <strong>Troglo à plumes</strong> vous accueille en famille ou entre amis. 
+            Ancien lieu de résidence des moines datant du 11ème siècle, niché sous les vignes dans un cadre protégé à {gite.address.city}, avec une magnifique terrasse vue sur la Loire,
             le gîte offre tout le confort moderne avec de belles matières respectant l'artisanat local et l'âme du lieu.
           </p>
           <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-            <span className="bg-[#4a5d4e] text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm">Gîtes de France</span>
-            <span className="bg-[#4a5d4e] text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm">Ecogestes & Biodiversité</span>
-            <span className="bg-[#4a5d4e] text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm">Vignobles & Découvertes</span>
-            <span className="bg-[#4a5d4e] text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm">Affilié Office de tourisme de Saumur/Anjou</span>
+            {badges.map((badge) => (
+              <span key={badge} className="bg-[#4a5d4e] text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm">{badge}</span>
+            ))}
           </div>
         </div>
 
@@ -47,10 +53,10 @@ function App() {
               <Bed className="mr-3 text-[#4a5d4e]" /> Les Espaces
             </h4>
             <ul className="space-y-4 text-gray-700">
-              <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Capacité totale : 14 personnes (à partir de 6)</li>
-              <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> 3 chambres décorées (12 couchages)</li>
-              <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> 1 salon (2 couchages supplémentaires)</li>
-              <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> 1 salle de bains (ancien pressoir), 1 salle d'eau, 4 WC</li>
+              <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Capacité totale : {gite.capacity} personnes (à partir de {gite.minGuests})</li>
+              <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> {bedrooms.length} chambres décorées ({sumSleeps(bedrooms)} couchages)</li>
+              <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> {livingRooms.length} salon ({sumSleeps(livingRooms)} couchages supplémentaires)</li>
+              <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> {gite.bathrooms} salle de bains (ancien pressoir), {gite.showerRooms} salle d'eau, {gite.toilets} WC</li>
               <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Cuisine toute équipée & Lave-vaisselle</li>
             </ul>
           </div>
@@ -60,7 +66,7 @@ function App() {
               <Flame className="mr-3 text-[#4a5d4e]" /> Confort & Extérieur
             </h4>
             <ul className="space-y-4 text-gray-700">
-              <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Chauffage au sol constant (19°C), max 23°C en été</li>
+              <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Chauffage au sol constant ({gite.indoorClimate.winter}°C), max {gite.indoorClimate.summerMax}°C en été</li>
               <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Grande cheminée active & coin du feu</li>
               <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Terrasse aménagée avec vue sur la Loire (table, barbecue)</li>
               <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Fibre optique / Wi-Fi, Télévision, jeux & livres</li>
@@ -76,11 +82,11 @@ function App() {
           </p>
           
           <div className="flex flex-col md:flex-row justify-center gap-6 items-center">
-            <a href="tel:0608142844" className="flex items-center bg-[#4a5d4e] text-white px-6 py-3 rounded-full hover:bg-[#38473b] transition font-semibold w-full md:w-auto justify-center">
+            <a href={`tel:${gite.phone.international}`} className="flex items-center bg-[#4a5d4e] text-white px-6 py-3 rounded-full hover:bg-[#38473b] transition font-semibold w-full md:w-auto justify-center">
               <Phone className="mr-2 h-5 w-5" />
-              06 08 14 28 44
+              {gite.phone.display}
             </a>
-            <a href="mailto:Trogloaplumes@gmail.com" className="flex items-center bg-white text-[#4a5d4e] px-6 py-3 rounded-full hover:bg-gray-50 transition border border-[#4a5d4e] font-semibold w-full md:w-auto justify-center">
+            <a href={`mailto:${gite.email}`} className="flex items-center bg-white text-[#4a5d4e] px-6 py-3 rounded-full hover:bg-gray-50 transition border border-[#4a5d4e] font-semibold w-full md:w-auto justify-center">
               <Mail className="mr-2 h-5 w-5" />
               Email
             </a>

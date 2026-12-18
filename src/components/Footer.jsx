@@ -1,7 +1,9 @@
+import { gite } from '../data/gite.js'
+
 function Footer() {
   return (
     <footer className="bg-troglo-dark px-6 py-8 text-center text-sm text-troglo-light">
-      La Troglo à plumes – Gîte troglodyte à Parnay, Anjou
+      {`${gite.name} – Gîte troglodyte à ${gite.address.city}, Anjou`}
     </footer>
   )
 }

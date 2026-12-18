@@ -1,6 +1,6 @@
-import { SITE_URL } from './site.mjs'
-
-const SHARE_IMAGE = `${SITE_URL}/images/partage-terrasse.jpg`
+import { gite } from '../src/data/gite.js'
+import { renderJsonLd } from './json-ld.mjs'
+import { SHARE_IMAGE, SITE_URL } from './site.mjs'
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
 const escapeHtml = (text) => text.replace(/[&<>"]/g, (char) => ENTITIES[char])
@@ -19,7 +19,7 @@ export const renderPageHead = (page) => {
     url && `<link rel="canonical" href="${escapeHtml(url)}" />`,
     meta('property', 'og:type', 'website'),
     meta('property', 'og:locale', 'fr_FR'),
-    meta('property', 'og:site_name', 'La Troglo à plumes'),
+    meta('property', 'og:site_name', gite.name),
     meta('property', 'og:title', shareTitle),
     meta('property', 'og:description', shareDescription),
     url && meta('property', 'og:url', url),
@@ -28,6 +28,7 @@ export const renderPageHead = (page) => {
     meta('name', 'twitter:title', shareTitle),
     meta('name', 'twitter:description', shareDescription),
     meta('name', 'twitter:image', SHARE_IMAGE),
+    page.path === '/' && renderJsonLd(),
   ]
     .filter(Boolean)
     .join('\n    ')

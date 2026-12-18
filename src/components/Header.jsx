@@ -1,3 +1,5 @@
+import { gite } from '../data/gite.js'
+
 const LAYOUTS = {
   overlay: 'absolute top-0 left-0 w-full z-20 bg-gradient-to-b from-black/60 to-transparent',
   solid: 'bg-troglo-dark',
@@ -10,11 +12,11 @@ function Header({ layout, nameAs: Name, links, currentPath }) {
       <div className="flex items-center">
         <img
           src={`${import.meta.env.BASE_URL}troglo-plume-logo.svg`}
-          alt="Logo La Troglo à plumes"
+          alt={`Logo ${gite.name}`}
           className="h-14 w-14 mr-4 filter invert"
         />
         <Name className="text-3xl font-bold font-serif tracking-wider drop-shadow-md">
-          La Troglo à plumes
+          {gite.name}
         </Name>
       </div>
       {links.length > 1 && (
