@@ -1,6 +1,6 @@
 import { SITE_URL } from './site.mjs'
 
-const SHARE_IMAGE = `${SITE_URL}/troglo_upscale.webp`
+const SHARE_IMAGE = `${SITE_URL}/images/partage-terrasse.jpg`
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
 const escapeHtml = (text) => text.replace(/[&<>"]/g, (char) => ENTITIES[char])
