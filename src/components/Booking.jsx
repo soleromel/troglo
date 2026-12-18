@@ -4,7 +4,7 @@ import { gite } from '../data/gite.js'
 function Booking() {
   return (
     <section className="bg-[#f4ebd8] p-8 md:p-12 rounded-3xl text-center max-w-3xl mx-auto border border-[#e8dac1]">
-      <h4 className="text-3xl font-bold text-gray-900 mb-4">Réservez votre séjour</h4>
+      <h2 className="text-3xl font-bold text-gray-900 mb-4">Réservez votre séjour</h2>
       <p className="text-gray-700 mb-8 max-w-xl mx-auto">
         Aurore se fera un plaisir de partager l'histoire du lieu et de vous accompagner sans frais dans la préparation de votre séjour.
       </p>

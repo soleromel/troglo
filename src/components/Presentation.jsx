@@ -11,9 +11,9 @@ function Presentation() {
   return (
     <section>
       <div className="text-center md:text-left mb-16">
-        <h3 className="text-3xl md:text-4xl font-bold text-[#4a5d4e] mb-6">
+        <h2 className="text-3xl md:text-4xl font-bold text-[#4a5d4e] mb-6">
           Un Habitat Écologique et Empreint d'Histoire
-        </h3>
+        </h2>
         <p className="text-lg text-gray-700 leading-relaxed mb-6">
           Véritable troglo creusé dans le tuffeau sur {gite.levels} niveaux, la <strong>Troglo à plumes</strong> vous accueille en famille ou entre amis.
           Ancien lieu de résidence des moines datant du 11ème siècle, niché sous les vignes dans un cadre protégé à {gite.address.city}, avec une magnifique terrasse vue sur la Loire,
@@ -28,9 +28,9 @@ function Presentation() {
 
       <div className="grid md:grid-cols-2 gap-8 mb-16">
         <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-          <h4 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+          <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
             <Bed className="mr-3 text-[#4a5d4e]" /> Les Espaces
-          </h4>
+          </h3>
           <ul className="space-y-4 text-gray-700">
             <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Capacité totale : {gite.capacity} personnes (à partir de {gite.minGuests})</li>
             <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> {bedrooms.length} chambres décorées ({sumSleeps(bedrooms)} couchages)</li>
@@ -41,9 +41,9 @@ function Presentation() {
         </div>
 
         <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-          <h4 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+          <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
             <Flame className="mr-3 text-[#4a5d4e]" /> Confort & Extérieur
-          </h4>
+          </h3>
           <ul className="space-y-4 text-gray-700">
             <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Chauffage au sol constant ({gite.indoorClimate.winter}°C), max {gite.indoorClimate.summerMax}°C en été</li>
             <li className="flex items-start"><Check className="mr-2 h-5 w-5 text-green-600 shrink-0" /> Grande cheminée active & coin du feu</li>
