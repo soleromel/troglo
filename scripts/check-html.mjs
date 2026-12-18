@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { notFoundPage, pages } from '../dist-ssr/entry-server.js'
+import { gite } from '../src/data/gite.js'
 import { SITE_URL, outputFile } from './site.mjs'
 
 const dist = new URL('../dist/', import.meta.url)
@@ -19,6 +20,11 @@ const checkUnique = (name, values, file) => {
   } else {
     seen[name].set(value, file)
   }
+}
+
+const beds = gite.rooms.reduce((total, room) => total + room.sleeps, 0)
+if (beds !== gite.capacity) {
+  errors.push(`src/data/gite.js: rooms sleep ${beds}, but capacity is ${gite.capacity}`)
 }
 
 for (const { path, lastmod } of pages) {
