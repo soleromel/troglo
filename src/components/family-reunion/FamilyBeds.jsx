@@ -12,9 +12,9 @@ const SUGGESTIONS = [
     why: "Un demi-niveau seulement la sépare du séjour. À côté du grand lit, un lit simple peut recevoir l'un des petits-enfants.",
   },
   {
-    who: 'Un couple et son enfant',
+    who: 'Un couple et ses deux enfants',
     room: edenRoom,
-    why: 'Elle offre aussi un grand lit et un lit simple, un niveau sous le séjour.',
+    why: 'Un niveau sous le séjour, les parents ont un grand lit. Les enfants se partagent un lit simple et un lit enfant.',
   },
   {
     who: 'Les cousins',
