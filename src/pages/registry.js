@@ -2,7 +2,7 @@ import App from '../App.jsx'
 import { gite } from '../data/gite.js'
 import NotFound from './NotFound.jsx'
 
-const { name, address } = gite
+const { name, address, capacity } = gite
 
 export const pages = [
   {
@@ -12,12 +12,12 @@ export const pages = [
     label: 'Accueil',
     title: `${name} – Gîte troglodyte à ${address.city}, Anjou Val de Loire`,
     description:
-      `Gîte troglodyte creusé dans le tuffeau à ${address.city} (Anjou). Ancienne demeure de moines du 11ème siècle, terrasse vue sur la Loire, jusqu'à 14 personnes. Labellisé Gîtes de France.`,
+      `Gîte troglodyte creusé dans le tuffeau à ${address.city} (Anjou). Ancienne demeure de moines du 11ème siècle, terrasse vue sur la Loire, jusqu'à ${capacity} personnes. Labellisé Gîtes de France.`,
     // Optional shorter texts for link previews; default to title and description.
     shareTitle: `${name} – Gîte troglodyte à ${address.city}, Anjou`,
     shareDescription:
-      `Gîte troglodyte creusé dans le tuffeau à ${address.city} (Anjou). Ancienne demeure de moines du 11ème siècle, terrasse vue sur la Loire, jusqu'à 14 personnes.`,
-    lastmod: '2026-05-22',
+      `Gîte troglodyte creusé dans le tuffeau à ${address.city} (Anjou). Ancienne demeure de moines du 11ème siècle, terrasse vue sur la Loire, jusqu'à ${capacity} personnes.`,
+    lastmod: '2026-12-18',
     indexable: true,
   },
 ]
