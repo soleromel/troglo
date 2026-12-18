@@ -20,7 +20,7 @@ function Header({ layout, links, currentPath }) {
         </p>
       </div>
       {links.length > 1 && (
-        <nav aria-label="Navigation principale" className="md:ml-auto">
+        <nav aria-label="Navigation principale" className="lg:ml-auto">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
             {links.map(({ path, label }) => (
               <li key={path}>
