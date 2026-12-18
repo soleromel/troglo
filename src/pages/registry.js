@@ -1,4 +1,5 @@
 import App from '../App.jsx'
+import NotFound from './NotFound.jsx'
 
 export const pages = [
   {
@@ -18,7 +19,16 @@ export const pages = [
   },
 ]
 
+// Served by the host for any unknown URL, so it has no path of its own.
+export const notFoundPage = {
+  Component: NotFound,
+  title: 'Page introuvable – La Troglo à plumes',
+  description: "Cette page n'existe pas ou a été déplacée. Retrouvez le gîte depuis l'accueil.",
+  indexable: false,
+}
+
 export const findPage = (pathname) => {
-  const path = pathname.endsWith('/') ? pathname : `${pathname}/`
-  return pages.find((page) => page.path === path) ?? pages[0]
+  const cleanPath = pathname.replace(/\/index\.html$/, '/')
+  const path = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`
+  return pages.find((page) => page.path === path) ?? notFoundPage
 }

@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { pages, render } from '../dist-ssr/entry-server.js'
+import { notFoundPage, pages, render } from '../dist-ssr/entry-server.js'
 import { renderPageHead } from './page-head.mjs'
+import { outputFile } from './site.mjs'
 import { renderSitemap } from './sitemap.mjs'
 
 const HEAD_MARKER = '<!--page-head-->'
@@ -14,16 +15,16 @@ for (const marker of [HEAD_MARKER, ROOT_MARKER]) {
   }
 }
 
-for (const page of pages) {
-  const directory = new URL(`.${page.path}`, dist)
+for (const page of [...pages, notFoundPage]) {
+  const file = outputFile(page)
   // Replacer functions keep "$" sequences of the content literal.
   const html = template
     .replace(HEAD_MARKER, () => renderPageHead(page))
     .replace(ROOT_MARKER, () => `<div id="root">${render(page)}</div>`)
 
-  await mkdir(directory, { recursive: true })
-  await writeFile(new URL('index.html', directory), html)
-  console.log(`prerendered dist${page.path}index.html`)
+  await mkdir(new URL('.', new URL(file, dist)), { recursive: true })
+  await writeFile(new URL(file, dist), html)
+  console.log(`prerendered dist/${file}`)
 }
 
 await writeFile(new URL('sitemap.xml', dist), renderSitemap(pages))
