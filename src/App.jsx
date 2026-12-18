@@ -2,20 +2,7 @@ import { Phone, Mail, Bed, Flame, Check, ChevronDown } from 'lucide-react';
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#faf8f5] font-sans text-gray-800">
-      
-      {/* HEADER */}
-      <header className="absolute top-0 left-0 w-full z-20 flex items-center p-6 text-white bg-gradient-to-b from-black/60 to-transparent">
-        <img 
-          src={`${import.meta.env.BASE_URL}troglo-plume-logo.svg`} 
-          alt="Logo La Troglo à plumes" 
-          className="h-14 w-14 mr-4 filter invert" 
-        />
-        <h1 className="text-3xl font-bold font-serif tracking-wider drop-shadow-md">
-          La Troglo à plumes
-        </h1>
-      </header>
-
+    <>
       {/* HERO SECTION avec Morphing */}
       <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
         <div className="hero-crossfade absolute inset-0">
@@ -104,7 +91,7 @@ function App() {
           <p className="mt-4 text-sm text-gray-500 font-medium">* Privilégiez un contact par SMS</p>
         </div>
       </main>
-    </div>
+    </>
   );
 }
 
