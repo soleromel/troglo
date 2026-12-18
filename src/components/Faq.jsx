@@ -1,9 +1,9 @@
 import { distanceTo, outdoorStairs } from '../data/access.js'
+import { findExtra } from '../data/extras.js'
 import { gite } from '../data/gite.js'
 import { bedrooms, livingRooms, sumSleeps } from '../data/rooms.js'
 
 const { capacity, indoorClimate, parties } = gite
-const findExtra = (name) => gite.extras.find((extra) => extra.name === name)
 
 const QUESTIONS = [
   {
