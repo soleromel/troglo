@@ -59,6 +59,19 @@ for (const page of allPages) {
     errors.push(`${file}: expected canonical [${expected}], found [${canonicals}]`)
   }
 
+  const jsonLd = capture(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
+  const expectedJsonLd = page.path === '/' ? 1 : 0
+  if (jsonLd.length !== expectedJsonLd) {
+    errors.push(`${file}: expected ${expectedJsonLd} JSON-LD block(s), found ${jsonLd.length}`)
+  }
+  for (const block of jsonLd) {
+    try {
+      JSON.parse(block)
+    } catch (error) {
+      errors.push(`${file}: invalid JSON-LD, ${error.message}`)
+    }
+  }
+
   const isNoindex = /<meta name="robots" content="noindex"/.test(html)
   if (isNoindex === page.indexable) {
     errors.push(`${file}: noindex must be set only on non-indexable pages`)

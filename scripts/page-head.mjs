@@ -1,7 +1,6 @@
 import { gite } from '../src/data/gite.js'
-import { SITE_URL } from './site.mjs'
-
-const SHARE_IMAGE = `${SITE_URL}/images/partage-terrasse.jpg`
+import { renderJsonLd } from './json-ld.mjs'
+import { SHARE_IMAGE, SITE_URL } from './site.mjs'
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
 const escapeHtml = (text) => text.replace(/[&<>"]/g, (char) => ENTITIES[char])
@@ -29,6 +28,7 @@ export const renderPageHead = (page) => {
     meta('name', 'twitter:title', shareTitle),
     meta('name', 'twitter:description', shareDescription),
     meta('name', 'twitter:image', SHARE_IMAGE),
+    page.path === '/' && renderJsonLd(),
   ]
     .filter(Boolean)
     .join('\n    ')
