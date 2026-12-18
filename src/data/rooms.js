@@ -3,6 +3,8 @@ import { gite } from './gite.js'
 export const bedrooms = gite.rooms.filter((room) => room.isBedroom)
 export const livingRooms = gite.rooms.filter((room) => !room.isBedroom)
 
+export const findRoom = (name) => gite.rooms.find((room) => room.name === name)
+
 export const sumSleeps = (rooms) => rooms.reduce((total, room) => total + room.sleeps, 0)
 
 // Two people share any bed at least this wide, sofa bed included.

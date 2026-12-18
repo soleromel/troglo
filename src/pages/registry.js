@@ -1,5 +1,6 @@
 import App from '../App.jsx'
 import { gite } from '../data/gite.js'
+import FamilyReunion from './FamilyReunion.jsx'
 import FriendsWeekend from './FriendsWeekend.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -28,6 +29,16 @@ export const pages = [
     title: `Week-end entre amis près de Saumur – ${name}`,
     description:
       `Grand gîte insolite pour un week-end entre amis près de Saumur : ${capacity} couchages dont un lit enfant, grande table, cheminée, terrasse sur la Loire et règles pour les fêtes.`,
+    lastmod: '2026-12-18',
+    indexable: true,
+  },
+  {
+    path: '/reunion-de-famille/',
+    Component: FamilyReunion,
+    label: 'Réunion de famille',
+    title: `Gîte pour cousinade et réunion de famille en Anjou – ${name}`,
+    description:
+      `Une cousinade ou une réunion de famille en Anjou, jusqu'à ${capacity} personnes : répartition des chambres, escaliers à connaître, repas et sorties pour tous les âges.`,
     lastmod: '2026-12-18',
     indexable: true,
   },
