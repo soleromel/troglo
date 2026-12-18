@@ -1,10 +1,7 @@
 import { Bed, Check, Flame } from 'lucide-react'
 import { gite } from '../data/gite.js'
+import { bedrooms, livingRooms, sumSleeps } from '../data/rooms.js'
 
-const sumSleeps = (rooms) => rooms.reduce((total, room) => total + room.sleeps, 0)
-
-const bedrooms = gite.rooms.filter((room) => room.isBedroom)
-const livingRooms = gite.rooms.filter((room) => !room.isBedroom)
 const badges = [...gite.labels, ...gite.affiliations]
 
 function Presentation() {
