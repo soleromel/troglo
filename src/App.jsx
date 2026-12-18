@@ -1,5 +1,6 @@
 import { Phone, Mail, Bed, Flame, Check, ChevronDown } from 'lucide-react';
 import HeroBackground from './components/HeroBackground.jsx';
+import { gite } from './data/gite.js';
 
 function App() {
   return (
@@ -30,7 +31,7 @@ function App() {
           </h3>
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
             Véritable troglo creusé dans le tuffeau sur 2 niveaux, la <strong>Troglo à plumes</strong> vous accueille en famille ou entre amis. 
-            Ancien lieu de résidence des moines datant du 11ème siècle, niché sous les vignes dans un cadre protégé à Parnay, avec une magnifique terrasse vue sur la Loire,
+            Ancien lieu de résidence des moines datant du 11ème siècle, niché sous les vignes dans un cadre protégé à {gite.address.city}, avec une magnifique terrasse vue sur la Loire,
             le gîte offre tout le confort moderne avec de belles matières respectant l'artisanat local et l'âme du lieu.
           </p>
           <div className="flex flex-wrap gap-4 justify-center md:justify-start">

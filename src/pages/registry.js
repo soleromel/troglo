@@ -1,5 +1,8 @@
 import App from '../App.jsx'
+import { gite } from '../data/gite.js'
 import NotFound from './NotFound.jsx'
+
+const { name, address } = gite
 
 export const pages = [
   {
@@ -7,13 +10,13 @@ export const pages = [
     Component: App,
     // Menu text; defaults to title.
     label: 'Accueil',
-    title: 'La Troglo à plumes – Gîte troglodyte à Parnay, Anjou Val de Loire',
+    title: `${name} – Gîte troglodyte à ${address.city}, Anjou Val de Loire`,
     description:
-      "Gîte troglodyte creusé dans le tuffeau à Parnay (Anjou). Ancienne demeure de moines du 11ème siècle, terrasse vue sur la Loire, jusqu'à 14 personnes. Labellisé Gîtes de France.",
+      `Gîte troglodyte creusé dans le tuffeau à ${address.city} (Anjou). Ancienne demeure de moines du 11ème siècle, terrasse vue sur la Loire, jusqu'à 14 personnes. Labellisé Gîtes de France.`,
     // Optional shorter texts for link previews; default to title and description.
-    shareTitle: 'La Troglo à plumes – Gîte troglodyte à Parnay, Anjou',
+    shareTitle: `${name} – Gîte troglodyte à ${address.city}, Anjou`,
     shareDescription:
-      "Gîte troglodyte creusé dans le tuffeau à Parnay (Anjou). Ancienne demeure de moines du 11ème siècle, terrasse vue sur la Loire, jusqu'à 14 personnes.",
+      `Gîte troglodyte creusé dans le tuffeau à ${address.city} (Anjou). Ancienne demeure de moines du 11ème siècle, terrasse vue sur la Loire, jusqu'à 14 personnes.`,
     lastmod: '2026-05-22',
     indexable: true,
   },
@@ -22,7 +25,7 @@ export const pages = [
 // Served by the host for any unknown URL, so it has no path of its own.
 export const notFoundPage = {
   Component: NotFound,
-  title: 'Page introuvable – La Troglo à plumes',
+  title: `Page introuvable – ${name}`,
   description: "Cette page n'existe pas ou a été déplacée. Retrouvez le gîte depuis l'accueil.",
   indexable: false,
 }
